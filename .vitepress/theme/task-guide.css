@@ -1,0 +1,122 @@
+.task-guide .VPDoc.has-aside .content-container {
+  max-width: 768px;
+}
+
+.task-guide .vp-doc {
+  counter-reset: task;
+}
+
+.task-guide .vp-doc p:has(+ h1) {
+  margin: 0 0 1rem;
+  color: var(--vp-c-text-2);
+  font-size: .875rem;
+}
+
+.task-guide .vp-doc p:has(+ h1) a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.task-guide .vp-doc h1 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.task-guide .vp-doc h1 + p {
+  margin: .75rem 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.task-guide .vp-doc h2:not(:last-of-type) {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 2rem 0 1rem;
+  padding: 0;
+  border: 0;
+  counter-increment: task;
+}
+
+.task-guide .vp-doc h2:not(:last-of-type)::before {
+  content: counter(task);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 1rem;
+}
+
+.task-guide .vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.task-guide .image-popup {
+  margin: 1.5rem 0;
+  padding: .5rem;
+  border-radius: .875rem;
+  background: var(--vp-c-bg-soft);
+}
+
+.task-guide .image-popup .thumbnail {
+  border-color: var(--vp-c-divider);
+}
+
+.task-guide .VPDocAsideOutline .outline-title {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .75rem;
+}
+
+@media print {
+  .task-guide :is(.VPNav, .VPLocalNav, .VPSidebar, .aside, .page-actions, .VPDocFooter, .unopim-promo-bar) {
+    display: none;
+  }
+
+  .task-guide :is(.VPContent, .VPDoc, .content) {
+    padding: 0 !important;
+  }
+
+  .task-guide :is(h2, h3) {
+    break-after: avoid;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-guide .VPNavBar {
+    padding-inline: 0;
+  }
+
+  .task-guide .VPNavBar .wrapper {
+    padding-inline: 6px;
+  }
+
+  .task-guide .VPNavBar .content-body {
+    column-gap: 0;
+  }
+
+  .task-guide .VPNavBar .logo {
+    width: clamp(60px, 20vw, 90px) !important;
+  }
+
+  .task-guide .VPNavBar .content-body > :is(.vp-gt, .vp-gh-link, .vp-version-select) {
+    margin-inline: 0 !important;
+    padding-inline: 0;
+    border: none;
+  }
+
+  .task-guide .VPNavBar .vp-version-select select {
+    padding-inline: .35rem 1.4rem;
+    font-size: .875rem;
+  }
+
+  .task-guide .vp-version-select .vp-version-arrow {
+    right: .35rem;
+  }
+}
