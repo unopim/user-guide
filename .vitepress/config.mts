@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 // .vitepress/config.mts
 import { defineConfig } from 'vitepress'
 import v10 from './sidebars/v1.0'
@@ -43,7 +45,24 @@ export default defineConfig({
 
   srcDir: './src',
 
+  async transformPageData(page, { siteConfig }) {
+    if (!page.frontmatter.pageActions) return
+
+    const source = await readFile(join(siteConfig.srcDir, page.relativePath), 'utf8')
+    page.frontmatter.articleMarkdown = source
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+      .replace(/^<PageActions \/>$/gm, '')
+      .replace(/<ImagePopup src="([^"]+)" alt="([^"]+)" \/>/g, '![$2]($1)')
+      .replace(/ \{#[\w-]+\}$/gm, '')
+      .replace(/^::: warning\r?\n(.+)\r?\n:::$/gm, '> $1')
+      .trim()
+  },
+
   themeConfig: {
+    pageActions: {
+      copy: 'Copy for LLM', copied: 'Copied', failed: 'Copy manually from Markdown',
+      view: 'View Markdown', print: 'Print / PDF', close: 'Close'
+    },
     siteTitle: false,
     logo: {
       light: '/logo.svg',

@@ -1,12 +1,80 @@
-# Import
+---
+pageClass: task-guide
+pageActions: true
+---
 
-Bulk import is a feature that allows users to import large quantities of data into a system quickly and efficiently. It simplifies the process and saves time by not having to add each piece of information one by one.
+[Home](/) / [Data Transfer](./) / Import
 
-The feature works differently for each system and has a vast variety of use cases across many industries as well as [UnoPim](https://unopim.com/).
+# Import data {#import}
 
-## What you can import in 3.0
+Import catalog and team data from a CSV, XLSX or XLS file.
 
-Imports used to cover products and categories. UnoPim 3.0 lets you import your whole catalog structure and even your team setup:
+<PageActions />
+
+## Create an import {#steps-to-add-bulk-import-in-unopim}
+
+In the admin sidebar, open **Data Transfer → Imports** and select **Create Import**.
+
+<ImagePopup src="/assets/3.0/images/data-transfer/import-listing.png" alt="Imports list with the Create Import button" />
+
+Enter a unique **Code** to identify the import. Choose a **Type** such as Products or Categories, then download the sample CSV for that type. [See all supported types](#what-you-can-import-in-3-0).
+
+## Prepare your file
+
+Use the sample column names. For translated labels, fill in the column for each language you want to import.
+
+### Upload the file {#drag-and-drop-file-upload}
+
+Drag your file into **File / Images** or click the upload area to select it.
+
+For product images, use **Upload Images to set Path** to upload a folder. If your images are already in `storage/app/public/import-images/`, enter `import-images/` after the fixed prefix in **Images → Path**. Use only the file name in each row.
+
+### Choose your settings
+
+| Setting | What to choose |
+| --- | --- |
+| Action | **Create/Update** adds or updates records. **Delete** removes matching records. |
+| Validation Strategy | **Stop on Errors** halts processing on errors. **Skip Errors** lets valid rows continue up to the error limit. |
+| Allowed Errors | The maximum number of row errors to tolerate. The default is `10`. |
+| Field Separator | For CSV files, match the separator in your file. The default is a semicolon (`;`). |
+
+<ImagePopup src="/assets/3.0/images/data-transfer/create-import-form.png" alt="Import file and settings panels" />
+
+### Filter records {#dynamic-import-job-filters}
+
+Use filters to limit which records the job imports. Select **Save Import** when your settings are ready.
+
+## Run the import
+
+Return to **Imports** and select the play icon on your import row. Check the **Import Profile**, **File Path** and **Action Mode** before continuing.
+
+::: warning
+If the action is **Delete**, the job will remove matching records. Confirm the file and action before starting the job.
+:::
+
+Select **Import Now**. UnoPim queues the job and opens the [Job Tracker](./job-tracker).
+
+## Track progress {#import-export-tracker}
+
+Follow the job from **Queued** through **Validating**, **Importing** and **Indexing** to **Complete**. A check mark identifies each finished stage.
+
+If validation fails, select **Download Full Report**. Use the row numbers and field names to correct your file before running the import again.
+
+<ImagePopup src="/assets/3.0/images/data-transfer/import-progress.png" alt="Job Tracker showing validation errors by row" />
+
+Review the final status, duration and counts of records created, updated or deleted. Select **Download log** for the full log.
+
+### Job controls {#pause-resume-and-cancel-controls}
+
+**Pause** preserves progress so you can **Resume** later, for example after peak hours. **Cancel** permanently stops the job.
+
+If you manage the server, you can process the queue from the UnoPim project root with the following command.
+
+```bash
+php artisan queue:listen
+```
+
+## Supported import types {#what-you-can-import-in-3-0}
 
 | Area | Import types |
 |------|--------------|
@@ -15,102 +83,4 @@ Imports used to cover products and categories. UnoPim 3.0 lets you import your w
 | **Store setup** | Locales, Channels, Currencies |
 | **Team** | Roles, Users |
 
-Every type comes with a downloadable sample file showing the expected columns, and every type supports localized values — a label column per language, so you can load names in all your languages in one file.
-
-<ImagePopup src="/assets/3.0/images/data-transfer/import-types.png" alt="Import type selection" />
-
-### Steps to add Bulk Import in UnoPim
-
-**Step 1:** Go to the Admin panel of UnoPim and click on **Data Transfer → Imports** in the sidebar then click the **Create Import** button.
-
- <ImagePopup src="/assets/3.0/images/data-transfer/import-listing.png" alt="Import Listing" />
-
-**Step 2:** Under general configurations add the below fields:
-
-1) **Code -** Enter the code of your Import process.
-
-2) **Type -** Select what you want to import — any of the types listed above, from Products to Users.
-
-3) **File / Images –** a combined panel covering both the data file and any product images the file references:
-   - **File \*** – drag a **CSV / XLSX / XLS** file onto the upload area (*"Click to upload or drag and drop"*) or click to browse. Allowed file types are shown under the label.
-   - **Download {Type} Sample CSV** – link that downloads the sample file for the Type you selected (e.g., *"Download Categories Sample CSV"* when Type is Categories). Use it to confirm the expected column layout before you upload your own file.
-   - **Images → Path** – the two-part path UnoPim uses to locate product images:
-     - The prefix is locked to `storage/app/public/`.
-     - The editable suffix defaults to something like `import-images/my-products`.
-     - Click **Upload Images to set Path** to upload an images folder; UnoPim saves it under the prefix and fills the suffix in for you automatically.
-   - Helper text under the field: *"Place images in `storage/app/public/`. For images at `storage/app/public/import-images`, include `import-images/` in the path and use only the file name in the import file."*
-
-4) **Action –** Select Create/Update or Delete from the Settings panel to control whether matching rows are upserted or removed.
-
-5) **Validation Strategy –** Choose **Skip Errors** or **Stop on Errors** to decide how the importer reacts when a row fails validation.
-
-6) **Allowed Errors –** Maximum number of row-level errors the import tolerates before halting. Default: **`10`**.
-
-7) **Field Separator –** The character that separates columns in the CSV file. Default: **`;`** (semicolon). Only used for CSV files.
-
-Now, click on **Save Import** button.  
-
- <ImagePopup src="/assets/3.0/images/data-transfer/create-import-form.png" alt="Create Import Form" />
-
-The create import form has a two-panel layout:
-- **General panel (left)** — Code, Type, plus a combined **File / Images** block with the file upload area, the *Download {Type} Sample CSV* link, and the **Images → Path** field with its *Upload Images to set Path* button.
-- **Settings panel (right)** — Action (Create/Update), Validation Strategy (Stop on Errors / Skip Errors), Allowed Errors (default `10`), Field Separator (default `;`).
-
-### Drag-and-Drop File Upload
-
-UnoPim v2.0 supports **Drag-and-Drop File Upload** for import files. The upload area displays **"Click to upload or drag and drop"** with supported file types (CSV, XLSX, XLS). You can drag a file directly from your file manager onto the dashed upload area.
-
-### Dynamic Import Job Filters
-
-Import jobs support **dynamic filters** that allow you to configure advanced filtering conditions for your import data. This helps you control exactly which records get imported based on specific criteria.
-
-**Step 3:** From the import listing, click the **Import** action icon (play icon) on the row of the import you want to run. This opens the execution page, which shows a summary of the import configuration:
-
-- **Import Profile** — The import code
-- **File Path** — The uploaded file location
-- **Action Mode** — Create/Update or Delete
-
-Click the **Import Now** button to start processing. UnoPim queues the job and redirects you to the **Job Tracker** detail view for that job.
-
-## Import/Export Tracker
-
-**Step 4:** The Job Tracker detail page shows the step pipeline in real time. If validation catches errors, the page surfaces them with row numbers and the exact field that failed, plus a **Download Full Report** button:
-
- <ImagePopup src="/assets/3.0/images/data-transfer/import-progress.png" alt="Import detail page — validation errors" />
-
-The tracker shows a **step pipeline** with visual progress indicators:
-
-| Step | Description |
-|------|-------------|
-| **Queued** | Job is in the queue waiting to be processed |
-| **Validating** | File is being validated against import rules |
-| **Importing** | Records are being created/updated in the database |
-| **Indexing** | Elasticsearch indexes are being updated |
-| **Complete** | Import finished successfully |
-
-Each step shows a green checkmark when completed. Below the pipeline you can see:
-- **Success/Error message** — Whether the job completed or failed, with details
-- **Records Created / Updated / Deleted** — Exact counts of what changed
-- **Total Duration** — How long the import took
-- **Download log** — Download the full import log file
-- **Error details** — If validation fails, you see the specific errors (e.g., "Required columns not found: code")
-
-### Pause, Resume, and Cancel Controls
-
-During an active import, **job control buttons** appear in the tracker:
-
-- **Pause** — Temporarily halt an in-progress import. The job state is preserved and can be resumed later.
-- **Resume** — Continue a paused import from where it left off.
-- **Cancel** — Stop an import entirely. Cancelled jobs cannot be resumed.
-
-::: tip
-The pause and resume feature is especially useful for large imports. You can pause a job during peak hours and resume it during off-peak times.
-:::
-
-Also you can run the below command in the root of your UnoPim to process the import queue:
-
-```bash
-php artisan queue:listen
-```
-
-So by the above steps you can easily create Import Data in UnoPim.
+<ImagePopup src="/assets/3.0/images/data-transfer/import-types.png" alt="Available import types in UnoPim 3.0" />
