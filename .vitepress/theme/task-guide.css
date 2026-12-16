@@ -90,7 +90,15 @@
 
 @media (max-width: 480px) {
   .task-guide .VPNavBar {
-    padding-inline: 10px;
+    padding-inline: 0;
+  }
+
+  .task-guide .VPNavBar .wrapper {
+    padding-inline: 6px;
+  }
+
+  .task-guide .VPNavBar .content-body {
+    column-gap: 0;
   }
 
   .task-guide .VPNavBar .logo {
